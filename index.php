@@ -1,28 +1,22 @@
 <?php
 session_start();
-require 'includes/config.php';
-require 'includes/functions.php';
-$products = get_all_products($conn);
-include 'includes/header.php';
+require '../includes/config.php';
+if(empty($_SESSION['user']) || $_SESSION['user']['role']!='admin'){
+    header('Location: login.php'); exit;
+}
+// simple dashboard counts
+$c1 = $conn->query('SELECT COUNT(*) as c FROM orders')->fetch_assoc()['c'];
+$c2 = $conn->query("SELECT COUNT(*) as c FROM orders WHERE status='new'")->fetch_assoc()['c'];
+$c3 = $conn->query('SELECT COUNT(*) as c FROM users')->fetch_assoc()['c'];
+include '../includes/header.php';
 ?>
 <div class="container">
-  <h1>Welcome to WSMS</h1>
-  <p>Order drinking water bottles online.</p>
-  <h2>Available Bottles</h2>
-  <div class="products">
-  <?php foreach($products as $p): ?>
-    <div class="product">
-      <h3><?=htmlspecialchars($p['title'])?></h3>
-      <p>Company: <?=htmlspecialchars($p['company'])?></p>
-      <p>Price: ₹<?=number_format($p['price'],2)?></p>
-      <p>Stock: <?=intval($p['stock'])?></p>
-      <form method="post" action="cart.php">
-        <input type="hidden" name="product_id" value="<?=$p['id']?>">
-        <input type="number" name="qty" value="1" min="1" max="<?=$p['stock']?>">
-        <button type="submit" name="add_to_cart">Add to Cart</button>
-      </form>
-    </div>
-  <?php endforeach; ?>
-  </div>
+<h2>Admin Dashboard</h2>
+<ul>
+  <li>Total Orders: <?=$c1?></li>
+  <li>New Orders: <?=$c2?></li>
+  <li>Registered Users: <?=$c3?></li>
+</ul>
+<p><a href="products.php">Manage Products</a> | <a href="companies.php">Manage Companies</a> | <a href="orders.php">Orders</a> | <a href="users.php">Users</a></p>
 </div>
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
