@@ -1,5 +1,5 @@
 How to run the Water Supply Management System (WSMS) Project
-1. Download the zip file
+1. Download files
 2. Extract the file and copy wsms folder
 3.Paste inside root directory(for xampp xampp/htdocs, for wamp wamp/www, for lamp var/www/html)
 4. Open PHPMyAdmin (http://localhost/phpmyadmin)
